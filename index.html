@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comic Strip: Sebab Turunnya Ayat & Hadis Shahih</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .comic-panel {
+            border: 4px solid #2d3748;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .speech-bubble {
+            position: relative;
+            background: white;
+            border: 2px solid #2d3748;
+            border-radius: 15px;
+            padding: 10px 14px;
+            margin: 4px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border: 8px solid transparent;
+            border-top-color: white;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 18px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+            border-top-color: #2d3748;
+        }
+        .ayat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px solid #2d3748;
+        }
+        .hadith-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px solid #2d3748;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .comic-content {
+            display: none;
+        }
+        .comic-content.active {
+            display: block;
+        }
+        .question-container.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-purple-100 min-h-screen p-4">
+    <div class="max-w-2xl mx-auto px-2">
+        <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-6">
+            📖 Comic Strip: Sebab Turunnya Ayat & Hadis Shahih
+        </h1>
+        
+        <!-- Tab Navigation -->
+        <div class="flex justify-center mb-8 space-x-2 flex-wrap">
+            <button onclick="showComic('mujadilah')" id="tab-mujadilah" class="tab-button active px-4 py-3 bg-white border-3 border-gray-800 rounded-lg font-bold text-gray-800 shadow-lg mb-2">
+                Al-Mujadilah 11
+            </button>
+            <button onclick="showComic('zumar')" id="tab-zumar" class="tab-button px-4 py-3 bg-white border-3 border-gray-800 rounded-lg font-bold text-gray-800 shadow-lg mb-2">
+                Az-Zumar 9
+            </button>
+            <button onclick="showComic('hadith')" id="tab-hadith" class="tab-button px-4 py-3 bg-white border-3 border-gray-800 rounded-lg font-bold text-gray-800 shadow-lg mb-2">
+                Hadis Muslim
+            </button>
+            <button onclick="showComic('kesimpulan')" id="tab-kesimpulan" class="tab-button px-4 py-3 bg-white border-3 border-gray-800 rounded-lg font-bold text-gray-800 shadow-lg mb-2">
+                Kesimpulan
+            </button>
+        </div>
+
+        <!-- Al-Mujadilah Comic Content -->
+        <div id="comic-mujadilah" class="comic-content active">
+            <!-- Panel 1 -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4">
+                    <span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 1</span>
+                </div>
+                <div class="text-center mb-4">
+                    <div class="w-full h-48 mx-auto mb-4 rounded-lg overflow-hidden border-4 border-gray-800 shadow-lg">
+                        <img src="https://placehold.co/600x300/E6F3FF/2d3748?text=Masjid+Nabawi"
+                             alt="Masjid Nabawi" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Masjid Nabawi</h3>
+                    <p class="text-sm text-gray-600">Tempat berkumpulnya para sahabat untuk menuntut ilmu</p>
+                </div>
+                <div class="speech-bubble">
+                    <p class="text-sm font-medium">
+                        "Para sahabat berkumpul di masjid untuk mendengarkan pengajaran Rasulullah ﷺ. 
+                        Tempat duduk sangat terbatas dan berharga."
+                    </p>
+                </div>
+            </div>
+            <!-- Panel 2 -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4">
+                    <span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 2</span>
+                </div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-40 mx-auto mb-4" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="120" width="300" height="30" fill="#DEB887" stroke="#2d3748" stroke-width="1"/>
+                        <circle cx="150" cy="40" r="15" fill="#F4A460"/><rect x="140" y="55" width="20" height="25" fill="#228B22"/><text x="150" y="100" text-anchor="middle" font-size="10" fill="#2d3748">Rasulullah ﷺ</text>
+                        <circle cx="80" cy="90" r="10" fill="#F4A460"/><rect x="75" y="100" width="10" height="15" fill="#4682B4"/>
+                        <circle cx="120" cy="90" r="10" fill="#F4A460"/><rect x="115" y="100" width="10" height="15" fill="#4682B4"/>
+                        <circle cx="180" cy="90" r="10" fill="#F4A460"/><rect x="175" y="100" width="10" height="15" fill="#4682B4"/>
+                        <circle cx="220" cy="90" r="10" fill="#F4A460"/><rect x="215" y="100" width="10" height="15" fill="#4682B4"/>
+                        <circle cx="50" cy="70" r="10" fill="#F4A460"/><rect x="45" y="80" width="10" height="20" fill="#8B4513"/>
+                        <circle cx="250" cy="70" r="10" fill="#F4A460"/><rect x="245" y="80" width="10" height="20" fill="#8B4513"/>
+                        <text x="50" y="60" text-anchor="middle" font-size="12">😔</text><text x="250" y="60" text-anchor="middle" font-size="12">😔</text>
+                    </svg>
+                    <h3 class="font-bold text-base mb-2">Situasi di Majlis</h3>
+                    <p class="text-sm text-gray-600">Sahabat baru datang kesulitan mendapat tempat</p>
+                </div>
+                <div class="speech-bubble">
+                    <p class="text-sm font-medium">
+                        "Ketika sahabat baru datang, mereka kesulitan mendapat tempat duduk yang baik 
+                        karena yang datang lebih awal enggan bergeser."
+                    </p>
+                </div>
+            </div>
+            <!-- Panel 3 & 4 & 5... -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 3</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-36 mx-auto mb-4" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="130" fill="#FFE4E1"/><circle cx="80" cy="60" r="12" fill="#F4A460"/><rect x="75" y="72" width="10" height="18" fill="#4682B4"/><text x="80" y="50" text-anchor="middle" font-size="14">😤</text><circle cx="150" cy="60" r="12" fill="#F4A460"/><rect x="145" y="72" width="10" height="18" fill="#4682B4"/><text x="150" y="50" text-anchor="middle" font-size="14">😤</text><circle cx="220" cy="60" r="12" fill="#F4A460"/><rect x="215" y="72" width="10" height="18" fill="#8B4513"/><text x="220" y="50" text-anchor="middle" font-size="14">😔</text><line x1="92" y1="60" x2="208" y2="60" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="5,5"/><text x="150" y="25" text-anchor="middle" font-size="16">⚡</text><text x="130" y="25" text-anchor="middle" font-size="16">⚡</text><text x="170" y="25" text-anchor="middle" font-size="16">⚡</text></svg>
+                    <h3 class="font-bold text-base mb-2">Masalah Muncul</h3><p class="text-sm text-gray-600">Ketegangan antara sahabat</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Terjadi ketegangan karena sebagian sahabat tidak mau memberikan tempat kepada yang baru datang. Hal ini mengganggu keharmonisan majlis ilmu."</p></div>
+            </div>
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 4</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-36 mx-auto mb-4" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="130" fill="#E6F3FF"/><ellipse cx="80" cy="30" rx="25" ry="15" fill="#FFFFFF" stroke="#2d3748" stroke-width="1"/><ellipse cx="220" cy="25" rx="30" ry="18" fill="#FFFFFF" stroke="#2d3748" stroke-width="1"/><g><line x1="150" y1="10" x2="140" y2="50" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="10" x2="150" y2="50" stroke="#FFD700" stroke-width="4"/><line x1="150" y1="10" x2="160" y2="50" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="10" x2="130" y2="45" stroke="#FFD700" stroke-width="2"/><line x1="150" y1="10" x2="170" y2="45" stroke="#FFD700" stroke-width="2"/></g><circle cx="150" cy="70" r="15" fill="#F4A460"/><rect x="140" y="85" width="20" height="25" fill="#228B22"/><circle cx="150" cy="70" r="25" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.5"/><circle cx="150" cy="70" r="35" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.3"/><text x="150" y="120" text-anchor="middle" font-size="12" fill="#2d3748">📖 Al-Mujadilah 11</text></svg>
+                    <h3 class="font-bold text-base mb-2">Wahyu Turun</h3><p class="text-sm text-gray-600">Allah memberikan solusi</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Allah SWT menurunkan wahyu untuk menyelesaikan masalah ini. Ayat Al-Mujadilah ayat 11 turun sebagai petunjuk."</p></div>
+            </div>
+            <div class="ayat-box">
+                <h2 class="text-xl md:text-2xl font-bold mb-4">📜 Al-Mujadilah Ayat 11</h2>
+                <p class="text-base md:text-lg mb-4 leading-relaxed text-right">"يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قِيلَ لَكُمْ تَفَسَّحُوا فِي الْمَجَالِسِ فَافْسَحُوا يَفْسَحِ اللَّهُ لَكُمْ ۖ وَإِذَا قِيلَ انشُزُوا فَانشُزُوا يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ۚ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ"</p>
+                <p class="text-sm md:text-base italic text-left">"Hai orang-orang yang beriman, apabila dikatakan kepadamu: 'Berlapang-lapanglah dalam majlis', maka lapangkanlah niscaya Allah akan memberi kelapangan untukmu. Dan apabila dikatakan: 'Berdirilah kamu', maka berdirilah, niscaya Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu pengetahuan beberapa derajat. Dan Allah Maha Mengetahui apa yang kamu kerjakan."</p>
+            </div>
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 5</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-40 mx-auto mb-4" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" fill="#F0FFF0"/><rect x="0" y="120" width="300" height="30" fill="#DEB887" stroke="#2d3748" stroke-width="1"/><circle cx="150" cy="40" r="15" fill="#F4A460"/><rect x="140" y="55" width="20" height="25" fill="#228B22"/><text x="150" y="100" text-anchor="middle" font-size="10" fill="#2d3748">Rasulullah ﷺ</text><circle cx="70" cy="90" r="10" fill="#F4A460"/><rect x="65" y="100" width="10" height="15" fill="#4682B4"/><text x="70" y="80" text-anchor="middle" font-size="12">😊</text><circle cx="110" cy="90" r="10" fill="#F4A460"/><rect x="105" y="100" width="10" height="15" fill="#4682B4"/><text x="110" y="80" text-anchor="middle" font-size="12">😊</text><circle cx="150" cy="90" r="10" fill="#F4A460"/><rect x="145" y="100" width="10" height="15" fill="#8B4513"/><text x="150" y="80" text-anchor="middle" font-size="12">😊</text><circle cx="190" cy="90" r="10" fill="#F4A460"/><rect x="185" y="100" width="10" height="15" fill="#4682B4"/><text x="190" y="80" text-anchor="middle" font-size="12">😊</text><circle cx="230" cy="90" r="10" fill="#F4A460"/><rect x="225" y="100" width="10" height="15" fill="#8B4513"/><text x="230" y="80" text-anchor="middle" font-size="12">😊</text><text x="150" y="25" text-anchor="middle" font-size="16">💚</text><text x="130" y="25" text-anchor="middle" font-size="14">✨</text><text x="170" y="25" text-anchor="middle" font-size="14">✨</text></svg>
+                    <h3 class="font-bold text-base mb-2">Solusi Ditemukan</h3><p class="text-sm text-gray-600">Saling memberikan tempat</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Setelah ayat ini turun, para sahabat memahami pentingnya saling memberikan tempat dan menghormati orang yang berilmu. Majlis menjadi harmonis kembali."</p></div>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-4 border-gray-800 shadow-lg">
+                <h2 class="text-xl md:text-2xl font-bold text-center mb-4 text-gray-800">🌟 Hikmah dan Pelajaran</h2>
+                <div class="space-y-4"><div class="bg-blue-50 p-3 rounded-lg border-2 border-blue-200"><h3 class="font-bold text-base mb-2 text-blue-800">1. Adab dalam Majlis</h3><p class="text-sm text-gray-700">Saling memberikan tempat dan menghormati sesama adalah akhlak mulia yang diajarkan Islam.</p></div><div class="bg-purple-50 p-3 rounded-lg border-2 border-purple-200"><h3 class="font-bold text-base mb-2 text-purple-800">2. Keutamaan Ilmu</h3><p class="text-sm text-gray-700">Allah meninggikan derajat orang-orang yang beriman dan berilmu.</p></div><div class="bg-green-50 p-3 rounded-lg border-2 border-green-200"><h3 class="font-bold text-base mb-2 text-green-800">3. Kelapangan Rezeki</h3><p class="text-sm text-gray-700">Memberikan kelapangan kepada orang lain akan dibalas Allah dengan kelapangan rezeki.</p></div><div class="bg-orange-50 p-3 rounded-lg border-2 border-orange-200"><h3 class="font-bold text-base mb-2 text-orange-800">4. Ketaatan kepada Perintah</h3><p class="text-sm text-gray-700">Segera melaksanakan perintah yang baik menunjukkan ketaatan dan keimanan.</p></div></div>
+            </div>
+        </div>
+
+        <!-- Az-Zumar Comic Content -->
+        <div id="comic-zumar" class="comic-content">
+            <!-- Panel 1 -->
+             <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 1</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-48 mx-auto mb-4" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="180" fill="#1a1a2e"/><circle cx="50" cy="30" r="2" fill="#FFD700"/><circle cx="100" cy="20" r="1.5" fill="#FFD700"/><circle cx="150" cy="25" r="2" fill="#FFD700"/><circle cx="200" cy="35" r="1.5" fill="#FFD700"/><circle cx="250" cy="20" r="2" fill="#FFD700"/><circle cx="80" cy="50" r="1" fill="#FFD700"/><circle cx="220" cy="60" r="1" fill="#FFD700"/><path d="M 230 40 Q 240 30 250 40 Q 240 50 230 40" fill="#FFD700"/><rect x="30" y="120" width="40" height="40" fill="#8B4513" stroke="#654321" stroke-width="2"/><polygon points="30,120 50,100 70,120" fill="#654321"/><rect x="35" y="140" width="8" height="15" fill="#4A4A4A"/><rect x="55" y="135" width="6" height="6" fill="#FFD700" opacity="0.8"/><rect x="100" y="125" width="35" height="35" fill="#8B4513" stroke="#654321" stroke-width="2"/><polygon points="100,125 117.5,105 135,125" fill="#654321"/><rect x="105" y="145" width="7" height="12" fill="#4A4A4A"/><rect x="120" y="140" width="5" height="5" fill="#FFD700" opacity="0.8"/><rect x="170" y="130" width="45" height="35" fill="#8B4513" stroke="#654321" stroke-width="2"/><polygon points="170,130 192.5,110 215,130" fill="#654321"/><rect x="175" y="150" width="8" height="15" fill="#4A4A4A"/><rect x="195" y="145" width="6" height="6" fill="#FFD700" opacity="0.8"/><rect x="0" y="160" width="300" height="20" fill="#2F4F4F"/><text x="150" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFD700">Malam di Madinah</text></svg>
+                    <h3 class="font-bold text-lg mb-2">Malam di Madinah</h3><p class="text-sm text-gray-600">Para sahabat beristirahat setelah seharian bekerja</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Di malam hari, para sahabat beristirahat setelah seharian bekerja keras. Sebagian memilih tidur untuk memulihkan tenaga."</p></div>
+            </div>
+            <!-- Panel 2 -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 2</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-40 mx-auto mb-4" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" fill="#1a1a2e"/><circle cx="50" cy="20" r="1.5" fill="#FFD700"/><circle cx="100" cy="15" r="1" fill="#FFD700"/><circle cx="200" cy="25" r="1.5" fill="#FFD700"/><circle cx="250" cy="18" r="1" fill="#FFD700"/><rect x="30" y="100" width="50" height="30" fill="#8B4513" stroke="#654321" stroke-width="2"/><ellipse cx="55" cy="95" rx="15" ry="8" fill="#F4A460"/><text x="55" y="90" text-anchor="middle" font-size="12">😴</text><text x="55" y="140" text-anchor="middle" font-size="8" fill="#FFD700">Tidur</text><rect x="120" y="90" width="15" height="40" fill="#4682B4"/><circle cx="127.5" cy="85" r="8" fill="#F4A460"/><text x="127.5" y="80" text-anchor="middle" font-size="10">🤲</text><text x="127.5" y="140" text-anchor="middle" font-size="8" fill="#FFD700">Shalat</text><rect x="180" y="95" width="15" height="35" fill="#228B22"/><circle cx="187.5" cy="90" r="8" fill="#F4A460"/><rect x="183" y="100" width="9" height="6" fill="#DEB887"/><text x="187.5" y="85" text-anchor="middle" font-size="10">📖</text><text x="187.5" y="140" text-anchor="middle" font-size="8" fill="#FFD700">Tilawah</text><rect x="230" y="95" width="15" height="35" fill="#8B4513"/><circle cx="237.5" cy="90" r="8" fill="#F4A460"/><text x="237.5" y="85" text-anchor="middle" font-size="10">🤲</text><text x="237.5" y="140" text-anchor="middle" font-size="8" fill="#FFD700">Dzikir</text><rect x="0" y="130" width="300" height="20" fill="#2F4F4F"/></svg>
+                    <h3 class="font-bold text-base mb-2">Aktivitas Malam</h3><p class="text-sm text-gray-600">Perbedaan pilihan para sahabat</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Sementara sebagian sahabat tidur, yang lain memilih beribadah: shalat malam, membaca Al-Quran, dan berdzikir. Perbedaan ini menimbulkan pertanyaan."</p></div>
+            </div>
+            <!-- Panel 3 & 4 & 5... -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 3</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-36 mx-auto mb-4" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="130" fill="#E6F3FF"/><circle cx="250" cy="30" r="15" fill="#FFD700"/><line x1="235" y1="15" x2="240" y2="20" stroke="#FFD700" stroke-width="2"/><line x1="265" y1="15" x2="260" y2="20" stroke="#FFD700" stroke-width="2"/><line x1="235" y1="45" x2="240" y2="40" stroke="#FFD700" stroke-width="2"/><line x1="265" y1="45" x2="260" y2="40" stroke="#FFD700" stroke-width="2"/><circle cx="80" cy="60" r="12" fill="#F4A460"/><rect x="75" y="72" width="10" height="18" fill="#4682B4"/><text x="80" y="55" text-anchor="middle" font-size="12">🤔</text><circle cx="150" cy="60" r="12" fill="#F4A460"/><rect x="145" y="72" width="10" height="18" fill="#228B22"/><text x="150" y="55" text-anchor="middle" font-size="12">🤔</text><circle cx="220" cy="60" r="12" fill="#F4A460"/><rect x="215" y="72" width="10" height="18" fill="#8B4513"/><text x="220" y="55" text-anchor="middle" font-size="12">🤔</text><text x="150" y="25" text-anchor="middle" font-size="20">❓</text><text x="120" y="30" text-anchor="middle" font-size="16">❓</text><text x="180" y="30" text-anchor="middle" font-size="16">❓</text><rect x="0" y="90" width="300" height="40" fill="#DEB887"/></svg>
+                    <h3 class="font-bold text-base mb-2">Pertanyaan Muncul</h3><p class="text-sm text-gray-600">Sahabat bertanya-tanya</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Para sahabat mulai bertanya-tanya: 'Manakah yang lebih baik? Tidur untuk memulihkan tenaga atau begadang untuk beribadah?'"</p></div>
+            </div>
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 4</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-36 mx-auto mb-4" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="130" fill="#E6F3FF"/><ellipse cx="80" cy="30" rx="25" ry="15" fill="#FFFFFF" stroke="#2d3748" stroke-width="1"/><ellipse cx="220" cy="25" rx="30" ry="18" fill="#FFFFFF" stroke="#2d3748" stroke-width="1"/><g><line x1="150" y1="10" x2="140" y2="50" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="10" x2="150" y2="50" stroke="#FFD700" stroke-width="4"/><line x1="150" y1="10" x2="160" y2="50" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="10" x2="130" y2="45" stroke="#FFD700" stroke-width="2"/><line x1="150" y1="10" x2="170" y2="45" stroke="#FFD700" stroke-width="2"/></g><circle cx="150" cy="70" r="15" fill="#F4A460"/><rect x="140" y="85" width="20" height="25" fill="#228B22"/><circle cx="150" cy="70" r="25" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.5"/><circle cx="150" cy="70" r="35" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.3"/><text x="150" y="120" text-anchor="middle" font-size="12" fill="#2d3748">📖 Az-Zumar 9</text></svg>
+                    <h3 class="font-bold text-base mb-2">Wahyu Turun</h3><p class="text-sm text-gray-600">Allah memberikan jawaban</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Allah SWT menurunkan wahyu untuk menjawab pertanyaan para sahabat. Ayat Az-Zumar ayat 9 turun sebagai penegasan."</p></div>
+            </div>
+            <div class="ayat-box">
+                <h2 class="text-xl md:text-2xl font-bold mb-4">📜 Az-Zumar Ayat 9</h2>
+                <p class="text-base md:text-lg mb-4 leading-relaxed text-right">"أَمَّنْ هُوَ قَانِتٌ آنَاءَ اللَّيْلِ سَاجِدًا وَقَائِمًا يَحْذَرُ الْآخِرَةَ وَيَرْجُو رَحْمَةَ رَبِّهِ ۗ قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ ۗ إِنَّمَا يَتَذَكَّرُ أُولُو الْأَلْبَابِ"</p>
+                <p class="text-sm md:text-base italic text-left">"Apakah orang yang beribadah di waktu-waktu malam dengan sujud dan berdiri, sedang ia takut kepada (azab) akhirat dan mengharapkan rahmat Tuhannya (sama dengan orang yang tidak demikian)? Katakanlah: 'Adakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui?' Sesungguhnya orang yang berakallah yang dapat menerima pelajaran."</p>
+            </div>
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 5</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-40 mx-auto mb-4" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" fill="#F0FFF0"/><circle cx="150" cy="30" r="20" fill="#FFD700"/><line x1="130" y1="10" x2="135" y2="15" stroke="#FFD700" stroke-width="3"/><line x1="170" y1="10" x2="165" y2="15" stroke="#FFD700" stroke-width="3"/><line x1="130" y1="50" x2="135" y2="45" stroke="#FFD700" stroke-width="3"/><line x1="170" y1="50" x2="165" y2="45" stroke="#FFD700" stroke-width="3"/><line x1="110" y1="30" x2="115" y2="30" stroke="#FFD700" stroke-width="3"/><line x1="190" y1="30" x2="185" y2="30" stroke="#FFD700" stroke-width="3"/><circle cx="80" cy="90" r="12" fill="#F4A460"/><rect x="75" y="102" width="10" height="18" fill="#4682B4"/><text x="80" y="85" text-anchor="middle" font-size="14">💡</text><circle cx="150" cy="90" r="12" fill="#F4A460"/><rect x="145" y="102" width="10" height="18" fill="#228B22"/><text x="150" y="85" text-anchor="middle" font-size="14">💡</text><circle cx="220" cy="90" r="12" fill="#F4A460"/><rect x="215" y="102" width="10" height="18" fill="#8B4513"/><text x="220" y="85" text-anchor="middle" font-size="14">💡</text><text x="150" y="65" text-anchor="middle" font-size="16">✨</text><text x="120" y="70" text-anchor="middle" font-size="14">✨</text><text x="180" y="70" text-anchor="middle" font-size="14">✨</text><rect x="0" y="120" width="300" height="30" fill="#DEB887"/></svg>
+                    <h3 class="font-bold text-base mb-2">Pemahaman Tercapai</h3><p class="text-sm text-gray-600">Sahabat memahami keutamaan ilmu</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Para sahabat memahami bahwa orang yang beribadah dan berilmu memiliki derajat yang lebih tinggi. Mereka berlomba-lomba dalam kebaikan dan ilmu."</p></div>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-4 border-gray-800 shadow-lg">
+                <h2 class="text-xl md:text-2xl font-bold text-center mb-4 text-gray-800">🌟 Hikmah dan Pelajaran</h2>
+                <div class="space-y-4"><div class="bg-blue-50 p-3 rounded-lg border-2 border-blue-200"><h3 class="font-bold text-base mb-2 text-blue-800">1. Keutamaan Ibadah Malam</h3><p class="text-sm text-gray-700">Beribadah di malam hari menunjukkan ketakwaan dan kesungguhan dalam mencari ridha Allah.</p></div><div class="bg-purple-50 p-3 rounded-lg border-2 border-purple-200"><h3 class="font-bold text-base mb-2 text-purple-800">2. Perbedaan Derajat Manusia</h3><p class="text-sm text-gray-700">Orang yang berilmu dan beribadah memiliki derajat yang lebih tinggi di sisi Allah.</p></div><div class="bg-green-50 p-3 rounded-lg border-2 border-green-200"><h3 class="font-bold text-base mb-2 text-green-800">3. Pentingnya Akal Sehat</h3><p class="text-sm text-gray-700">Hanya orang yang berakal (ulul albab) yang dapat mengambil pelajaran dari ayat-ayat Allah.</p></div><div class="bg-orange-50 p-3 rounded-lg border-2 border-orange-200"><h3 class="font-bold text-base mb-2 text-orange-800">4. Keseimbangan Hidup</h3><p class="text-sm text-gray-700">Islam mengajarkan keseimbangan antara istirahat dan ibadah, dunia dan akhirat.</p></div></div>
+            </div>
+        </div>
+
+        <!-- Hadith Comic Content -->
+        <div id="comic-hadith" class="comic-content">
+            <!-- Panel 1 -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 1</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-48 mx-auto mb-4" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="180" fill="#87CEEB"/><circle cx="250" cy="30" r="15" fill="#FFD700"/><line x1="235" y1="15" x2="240" y2="20" stroke="#FFD700" stroke-width="2"/><line x1="265" y1="15" x2="260" y2="20" stroke="#FFD700" stroke-width="2"/><line x1="235" y1="45" x2="240" y2="40" stroke="#FFD700" stroke-width="2"/><line x1="265" y1="45" x2="260" y2="40" stroke="#FFD700" stroke-width="2"/><rect x="50" y="80" width="200" height="60" fill="#8FBC8F" stroke="#2d3748" stroke-width="3"/><ellipse cx="150" cy="80" rx="45" ry="25" fill="#228B22" stroke="#2d3748" stroke-width="3"/><rect x="30" y="40" width="25" height="100" fill="#8FBC8F" stroke="#2d3748" stroke-width="2"/><ellipse cx="42.5" cy="40" rx="15" ry="10" fill="#DAA520" stroke="#2d3748" stroke-width="2"/><rect x="245" y="40" width="25" height="100" fill="#8FBC8F" stroke="#2d3748" stroke-width="2"/><ellipse cx="257.5" cy="40" rx="15" ry="10" fill="#DAA520" stroke="#2d3748" stroke-width="2"/><rect x="135" y="110" width="30" height="30" fill="#8B4513" stroke="#2d3748" stroke-width="2"/><circle cx="80" cy="150" r="8" fill="#F4A460"/><rect x="77" y="158" width="6" height="12" fill="#4682B4"/><text x="80" y="145" text-anchor="middle" font-size="8">🚶‍♂️</text><circle cx="120" cy="155" r="8" fill="#F4A460"/><rect x="117" y="163" width="6" height="12" fill="#228B22"/><text x="120" y="150" text-anchor="middle" font-size="8">🚶‍♂️</text><circle cx="180" cy="150" r="8" fill="#F4A460"/><rect x="177" y="158" width="6" height="12" fill="#8B4513"/><text x="180" y="145" text-anchor="middle" font-size="8">🚶‍♂️</text><circle cx="220" cy="155" r="8" fill="#F4A460"/><rect x="217" y="163" width="6" height="12" fill="#4682B4"/><text x="220" y="150" text-anchor="middle" font-size="8">🚶‍♂️</text><text x="150" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#2d3748">Masjid Nabawi</text></svg>
+                    <h3 class="font-bold text-lg mb-2">Masjid Nabawi</h3><p class="text-sm text-gray-600">Para sahabat datang untuk menuntut ilmu</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Para sahabat berdatangan ke Masjid Nabawi untuk menuntut ilmu dari Rasulullah ﷺ. Mereka rela menempuh perjalanan jauh demi mendapatkan ilmu agama."</p></div>
+            </div>
+            <!-- Panel 2 -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 2</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-40 mx-auto mb-4" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" fill="#F0F8FF"/><circle cx="250" cy="30" r="20" fill="#FFD700"/><line x1="225" y1="10" x2="235" y2="20" stroke="#FFD700" stroke-width="3"/><line x1="275" y1="10" x2="265" y2="20" stroke="#FFD700" stroke-width="3"/><line x1="225" y1="50" x2="235" y2="40" stroke="#FFD700" stroke-width="3"/><line x1="275" y1="50" x2="265" y2="40" stroke="#FFD700" stroke-width="3"/><rect x="0" y="100" width="300" height="50" fill="#DEB887"/><ellipse cx="50" cy="100" rx="30" ry="15" fill="#CD853F"/><ellipse cx="120" cy="105" rx="25" ry="12" fill="#CD853F"/><ellipse cx="200" cy="100" rx="35" ry="18" fill="#CD853F"/><circle cx="80" cy="85" r="10" fill="#F4A460"/><rect x="75" y="95" width="10" height="15" fill="#4682B4"/><text x="80" y="80" text-anchor="middle" font-size="12">😅</text><circle cx="130" cy="80" r="10" fill="#F4A460"/><rect x="125" y="90" width="10" height="15" fill="#228B22"/><text x="130" y="75" text-anchor="middle" font-size="12">😅</text><circle cx="180" cy="85" r="10" fill="#F4A460"/><rect x="175" y="95" width="10" height="15" fill="#8B4513"/><text x="180" y="80" text-anchor="middle" font-size="12">😅</text><ellipse cx="60" cy="110" rx="3" ry="2" fill="#8B4513"/><ellipse cx="65" cy="112" rx="3" ry="2" fill="#8B4513"/><ellipse cx="110" cy="115" rx="3" ry="2" fill="#8B4513"/><ellipse cx="115" cy="117" rx="3" ry="2" fill="#8B4513"/><ellipse cx="160" cy="110" rx="3" ry="2" fill="#8B4513"/><ellipse cx="165" cy="112" rx="3" ry="2" fill="#8B4513"/><text x="150" y="25" text-anchor="middle" font-size="16">💪</text><text x="120" y="30" text-anchor="middle" font-size="14">📚</text><text x="180" y="30" text-anchor="middle" font-size="14">📚</text></svg>
+                    <h3 class="font-bold text-base mb-2">Perjalanan Menuntut Ilmu</h3><p class="text-sm text-gray-600">Menempuh jalan yang sulit demi ilmu</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Para sahabat rela menempuh perjalanan yang sulit dan melelahkan. Mereka berjalan kaki berhari-hari di bawah terik matahari demi mendapatkan ilmu."</p></div>
+            </div>
+            <!-- Panel 3 & 4 & 5... -->
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 3</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-36 mx-auto mb-4" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="130" fill="#E6F3FF"/><circle cx="150" cy="40" r="12" fill="#F4A460"/><rect x="145" y="52" width="10" height="18" fill="#228B22"/><text x="150" y="35" text-anchor="middle" font-size="12">👨‍🏫</text><circle cx="150" cy="40" r="20" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.5"/><circle cx="150" cy="40" r="30" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.3"/><circle cx="80" cy="80" r="10" fill="#F4A460"/><rect x="75" y="90" width="10" height="15" fill="#4682B4"/><text x="80" y="75" text-anchor="middle" font-size="10">😊</text><circle cx="120" cy="85" r="10" fill="#F4A460"/><rect x="115" y="95" width="10" height="15" fill="#8B4513"/><text x="120" y="80" text-anchor="middle" font-size="10">😊</text><circle cx="180" cy="85" r="10" fill="#F4A460"/><rect x="175" y="95" width="10" height="15" fill="#4682B4"/><text x="180" y="80" text-anchor="middle" font-size="10">😊</text><circle cx="220" cy="80" r="10" fill="#F4A460"/><rect x="215" y="90" width="10" height="15" fill="#228B22"/><text x="220" y="75" text-anchor="middle" font-size="10">😊</text><rect x="77" y="85" width="6" height="4" fill="#8B4513"/><rect x="117" y="90" width="6" height="4" fill="#8B4513"/><rect x="177" y="90" width="6" height="4" fill="#8B4513"/><rect x="217" y="85" width="6" height="4" fill="#8B4513"/><text x="150" y="20" text-anchor="middle" font-size="16">📖</text><text x="130" y="25" text-anchor="middle" font-size="14">✨</text><text x="170" y="25" text-anchor="middle" font-size="14">✨</text><rect x="0" y="105" width="300" height="25" fill="#DEB887"/></svg>
+                    <h3 class="font-bold text-base mb-2">Semangat Menuntut Ilmu</h3><p class="text-sm text-gray-600">Belajar dengan penuh antusiasme</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Sesampainya di masjid, para sahabat belajar dengan penuh semangat dan antusiasme. Mereka mendengarkan setiap kata dengan seksama dan mencatat ilmu yang diperoleh."</p></div>
+            </div>
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 4</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-36 mx-auto mb-4" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="130" fill="#E6F3FF"/><g><line x1="150" y1="5" x2="140" y2="35" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="5" x2="150" y2="35" stroke="#FFD700" stroke-width="4"/><line x1="150" y1="5" x2="160" y2="35" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="5" x2="130" y2="30" stroke="#FFD700" stroke-width="2"/><line x1="150" y1="5" x2="170" y2="30" stroke="#FFD700" stroke-width="2"/></g><circle cx="150" cy="50" r="15" fill="#F4A460"/><rect x="140" y="65" width="20" height="25" fill="#228B22"/><text x="150" y="45" text-anchor="middle" font-size="12">👨‍🏫</text><circle cx="150" cy="50" r="25" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.5"/><circle cx="150" cy="50" r="35" fill="none" stroke="#FFD700" stroke-width="1" opacity="0.3"/><circle cx="80" cy="80" r="10" fill="#F4A460"/><rect x="75" y="90" width="10" height="15" fill="#4682B4"/><text x="80" y="75" text-anchor="middle" font-size="10">🤲</text><circle cx="120" cy="80" r="10" fill="#F4A460"/><rect x="115" y="90" width="10" height="15" fill="#8B4513"/><text x="120" y="75" text-anchor="middle" font-size="10">🤲</text><circle cx="180" cy="80" r="10" fill="#F4A460"/><rect x="175" y="90" width="10" height="15" fill="#4682B4"/><text x="180" y="75" text-anchor="middle" font-size="10">🤲</text><circle cx="220" cy="80" r="10" fill="#F4A460"/><rect x="215" y="90" width="10" height="15" fill="#228B22"/><text x="220" y="75" text-anchor="middle" font-size="10">🤲</text><ellipse cx="150" cy="25" rx="50" ry="15" fill="#FFFFFF" stroke="#2d3748" stroke-width="2"/><text x="150" y="28" text-anchor="middle" font-size="8" fill="#2d3748">Hadis tentang Menuntut Ilmu</text><rect x="0" y="105" width="300" height="25" fill="#DEB887"/></svg>
+                    <h3 class="font-bold text-base mb-2">Rasulullah Bersabda</h3><p class="text-sm text-gray-600">Memberikan motivasi tentang ilmu</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Melihat semangat para sahabat dalam menuntut ilmu, Rasulullah ﷺ memberikan hadis yang sangat memotivasi tentang keutamaan menuntut ilmu."</p></div>
+            </div>
+            <div class="hadith-box">
+                <h2 class="text-xl md:text-2xl font-bold mb-4">📜 Hadis Riwayat Muslim</h2>
+                <p class="text-base md:text-lg mb-4 leading-relaxed text-right">"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ"</p>
+                <p class="text-sm md:text-base italic text-left mb-4">"Barangsiapa yang menempuh jalan untuk mencari ilmu, maka Allah akan mudahkan baginya jalan menuju surga."</p>
+                <div class="bg-white bg-opacity-20 rounded-lg p-3 text-left"><p class="text-sm font-medium"><strong>Riwayat:</strong> HR. Muslim<br><strong>Konteks:</strong> Hadis ini menunjukkan betapa mulianya orang yang menuntut ilmu. Allah akan memberikan kemudahan jalan menuju surga bagi mereka yang bersungguh-sungguh dalam mencari ilmu, baik ilmu agama maupun ilmu dunia yang bermanfaat.</p></div>
+            </div>
+            <div class="comic-panel mb-6 p-4">
+                <div class="text-center mb-4"><span class="bg-yellow-400 text-black px-3 py-1 rounded-full font-bold text-sm">Panel 5</span></div>
+                <div class="text-center mb-4">
+                    <svg class="w-full h-40 mx-auto mb-4" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" fill="#E6F3FF"/><ellipse cx="50" cy="30" rx="25" ry="15" fill="#FFFFFF" opacity="0.8"/><ellipse cx="120" cy="20" rx="30" ry="18" fill="#FFFFFF" opacity="0.8"/><ellipse cx="200" cy="25" rx="28" ry="16" fill="#FFFFFF" opacity="0.8"/><ellipse cx="270" cy="35" rx="25" ry="14" fill="#FFFFFF" opacity="0.8"/><g opacity="0.7"><line x1="150" y1="0" x2="140" y2="40" stroke="#FFD700" stroke-width="4"/><line x1="150" y1="0" x2="150" y2="40" stroke="#FFD700" stroke-width="5"/><line x1="150" y1="0" x2="160" y2="40" stroke="#FFD700" stroke-width="4"/><line x1="150" y1="0" x2="130" y2="35" stroke="#FFD700" stroke-width="3"/><line x1="150" y1="0" x2="170" y2="35" stroke="#FFD700" stroke-width="3"/></g><path d="M 50 120 Q 150 80 250 120" stroke="#FFD700" stroke-width="8" fill="none"/><path d="M 50 125 Q 150 85 250 125" stroke="#FFA500" stroke-width="6" fill="none"/><circle cx="80" cy="110" r="10" fill="#F4A460"/><rect x="75" y="120" width="10" height="15" fill="#4682B4"/><text x="80" y="105" text-anchor="middle" font-size="12">😊</text><circle cx="130" cy="95" r="10" fill="#F4A460"/><rect x="125" y="105" width="10" height="15" fill="#228B22"/><text x="130" y="90" text-anchor="middle" font-size="12">😊</text><circle cx="180" cy="95" r="10" fill="#F4A460"/><rect x="175" y="105" width="10" height="15" fill="#8B4513"/><text x="180" y="90" text-anchor="middle" font-size="12">😊</text><circle cx="220" cy="110" r="10" fill="#F4A460"/><rect x="215" y="120" width="10" height="15" fill="#4682B4"/><text x="220" y="105" text-anchor="middle" font-size="12">😊</text><rect x="77" y="115" width="6" height="4" fill="#8B4513"/><rect x="127" y="100" width="6" height="4" fill="#8B4513"/><rect x="177" y="100" width="6" height="4" fill="#8B4513"/><rect x="217" y="115" width="6" height="4" fill="#8B4513"/><rect x="240" y="80" width="40" height="50" fill="#FFD700" opacity="0.6"/><text x="260" y="105" text-anchor="middle" font-size="12">🏛️</text><text x="150" y="60" text-anchor="middle" font-size="16">✨</text><text x="120" y="65" text-anchor="middle" font-size="14">🌟</text><text x="180" y="65" text-anchor="middle" font-size="14">🌟</text><rect x="0" y="135" width="300" height="15" fill="#DEB887"/></svg>
+                    <h3 class="font-bold text-base mb-2">Jalan Menuju Surga</h3><p class="text-sm text-gray-600">Allah mudahkan jalan mereka</p>
+                </div>
+                <div class="speech-bubble"><p class="text-sm font-medium">"Sesuai janji Allah dalam hadis, para sahabat yang menuntut ilmu mendapat kemudahan dalam perjalanan menuju surga. Ilmu yang mereka peroleh menjadi bekal akhirat."</p></div>
+            </div>
+            <div class="bg-white rounded-xl p-4 border-4 border-gray-800 shadow-lg">
+                <h2 class="text-xl md:text-2xl font-bold text-center mb-4 text-gray-800">🌟 Hikmah dan Pelajaran</h2>
+                <div class="space-y-4"><div class="bg-blue-50 p-3 rounded-lg border-2 border-blue-200"><h3 class="font-bold text-base mb-2 text-blue-800">1. Keutamaan Menuntut Ilmu</h3><p class="text-sm text-gray-700">Menuntut ilmu adalah ibadah yang sangat mulia. Allah akan memberikan kemudahan jalan menuju surga bagi penuntut ilmu.</p></div><div class="bg-purple-50 p-3 rounded-lg border-2 border-purple-200"><h3 class="font-bold text-base mb-2 text-purple-800">2. Jalan Menuju Surga</h3><p class="text-sm text-gray-700">Setiap langkah dalam menuntut ilmu adalah langkah menuju surga. Allah akan memudahkan perjalanan spiritual kita.</p></div><div class="bg-green-50 p-3 rounded-lg border-2 border-green-200"><h3 class="font-bold text-base mb-2 text-green-800">3. Pengorbanan yang Berbuah Manis</h3><p class="text-sm text-gray-700">Kesulitan dalam menuntut ilmu akan dibalas dengan kemudahan dari Allah di dunia dan akhirat.</p></div><div class="bg-orange-50 p-3 rounded-lg border-2 border-orange-200"><h3 class="font-bold text-base mb-2 text-orange-800">4. Motivasi Belajar Sepanjang Hayat</h3><p class="text-sm text-gray-700">Hadis ini memotivasi kita untuk terus belajar dan mengembangkan diri, karena setiap ilmu yang bermanfaat adalah investasi akhirat.</p></div></div>
+            </div>
+        </div>
+
+        <!-- Kesimpulan Content -->
+        <div id="comic-kesimpulan" class="comic-content">
+            <div class="bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl p-6 mb-8 border-4 border-gray-800 shadow-lg">
+                <h2 class="text-2xl md:text-3xl font-bold text-center mb-4">🎓 Kesimpulan</h2>
+                <p class="text-center text-lg">Teladan Para Cendekiawan Muslim dalam Menuntut Ilmu</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border-4 border-gray-800 shadow-lg mb-8">
+                <p class="text-base text-gray-700 mb-6 leading-relaxed">Para cendekiawan muslim banyak yang menemukan ilmu pengetahuan modern dan sangat bermanfaat untuk kehidupan manusia, diantaranya: a. Ibnu Sina (980-1037) yang berkontribusi besar pada bidang kedokteran di dunia. b. Al-Khawarizmi (780-850) yang berkontribusi besar pada bidang matematika, geografi dan astronomi. c. Ibnu al-Nafis (1213-1288) yang merumuskan dasar-dasar sirkulasi jantung, paru-paru dan kapiler pertama kali di dunia. Mereka semua senantiasa semangat dalam mencari ilmu, mencintai ilmu, dan menjadikan ilmu bermanfaat bagi orang lain.</p>
+            </div>
+            <div class="bg-gradient-to-r from-red-100 to-pink-100 rounded-xl p-6 border-4 border-red-300 shadow-lg mb-8">
+                <p class="text-base text-gray-700 leading-relaxed">Sebagai seorang generasi muslim kalian harus menunjukkan perilaku bersungguh-sungguh dalam mencari ilmu, dan menjauhkan diri dari perilaku malas belajar yang akan menyebabkan kehancuran kalian sendiri pada masa yang akan datang. Selain itu, kalian juga harus berupaya meraih kesuksesan dengan semangat mencari ilmu. Perilaku semangat mencari ilmu bisa dimulai dari hal-hal yang sederhana yang dilakukan sehari-hari, seperti:</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border-4 border-gray-800 shadow-lg mb-8">
+                <div class="space-y-4"><div class="bg-blue-50 p-4 rounded-lg border-2 border-blue-200"><p class="text-base text-gray-700">a. Berniat dengan ikhlas untuk mencari ilmu karena Allah Swt.</p></div><div class="bg-green-50 p-4 rounded-lg border-2 border-green-200"><p class="text-base text-gray-700">b. Senantiasa berdoa, memohon Ilmu yang bermanfaat</p></div><div class="bg-purple-50 p-4 rounded-lg border-2 border-purple-200"><p class="text-base text-gray-700">c. Bersungguh-sungguh untuk menggapai cita-cita.</p></div><div class="bg-orange-50 p-4 rounded-lg border-2 border-orange-200"><p class="text-base text-gray-700">d. Antusias terhadap ilmu yang disampaikan guru, dan berusaha untuk senantiasa memahaminya, mengembangkannya serta mengamalkannya.</p></div><div class="bg-pink-50 p-4 rounded-lg border-2 border-pink-200"><p class="text-base text-gray-700">e. Sopan santun, rendah hati, memperhatikan penjelasan guru, dan mendoakan guru</p></div><div class="bg-red-50 p-4 rounded-lg border-2 border-red-200"><p class="text-base text-gray-700">f. Menghindari perbuatan dosa yang akan menjadi penghalang mendapatkan ilmu bermanfaat.</p></div><div class="bg-indigo-50 p-4 rounded-lg border-2 border-indigo-200"><p class="text-base text-gray-700">g. Menghindari rasa malu dalam mencari ilmu yang akan menyebabkan seseorang tidak akan mendapatkan ilmu.</p></div><div class="bg-teal-50 p-4 rounded-lg border-2 border-teal-200"><p class="text-base text-gray-700">h. Menjadi sosok yang mampu menyelesaikan permasalahan yang dihadapi. Generasi muslim, seseorang yang berilmu akan lebih mudah menyelesaikan masalah dalam hidupnya dibandingkan dengan orang yang tidak memiliki ilmu.</p></div></div>
+            </div>
+            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-xl p-6 border-4 border-gray-800 shadow-lg">
+                <div class="text-center"><div class="text-4xl mb-4">🌟</div><h3 class="text-xl md:text-2xl font-bold mb-4">Mari Menjadi Generasi Muslim yang Berilmu!</h3><p class="text-base md:text-lg leading-relaxed mb-4">Ikuti jejak para cendekiawan muslim terdahulu yang telah memberikan kontribusi besar bagi peradaban dunia. Dengan semangat menuntut ilmu, kita dapat menjadi generasi yang bermanfaat bagi agama, bangsa, dan umat manusia.</p><div class="bg-white bg-opacity-20 rounded-lg p-4"><p class="text-sm font-medium">"Barangsiapa yang menempuh jalan untuk mencari ilmu, maka Allah akan mudahkan baginya jalan menuju surga"</p><p class="text-xs mt-2 opacity-90">(HR. Muslim)</p></div></div>
+            </div>
+        </div>
+        
+        <!-- Interaksi Studi Kasus -->
+        <div id="interactive-section" class="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-4 border-4 border-orange-300 shadow-lg mt-6">
+            <h2 class="text-xl md:text-2xl font-bold text-center mb-4 text-orange-800">🤔 Studi Kasus Interaktif</h2>
+            
+            <!-- Question Navigation -->
+            <div class="flex justify-center mb-4 space-x-2 flex-wrap">
+                <button onclick="showQuestion(1)" id="btn-q1" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold mb-2">Pertanyaan 1</button>
+                <button onclick="showQuestion(2)" id="btn-q2" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold mb-2">Pertanyaan 2</button>
+                <button onclick="showQuestion(3)" id="btn-q3" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold mb-2">Pertanyaan 3</button>
+                <button onclick="showQuestion(4)" id="btn-q4" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold mb-2">Pertanyaan 4</button>
+            </div>
+
+            <!-- Question 1 -->
+            <div id="question-1" class="question-container">
+                <div class="bg-white p-4 rounded-lg border-2 border-orange-200 mb-4"><h3 class="font-bold text-lg mb-3 text-gray-800">📖 Skenario 1:</h3><p class="text-sm md:text-base text-gray-700 leading-relaxed">"Kamu sedang duduk nyaman di masjid/aula, lalu datang seorang guru atau orang tua yang tidak mendapat tempat duduk. Apa yang akan kamu lakukan sesuai pesan ayat ini?"</p></div>
+                <div class="space-y-3"><button onclick="showFeedback(1, 'A')" class="w-full text-left p-4 bg-red-100 hover:bg-red-200 rounded-lg border-2 border-red-300 transition-colors duration-200"><span class="font-bold text-red-800">A.</span> <span class="text-gray-800">Pura-pura tidak lihat dan tetap duduk.</span></button><button onclick="showFeedback(1, 'B')" class="w-full text-left p-4 bg-orange-100 hover:bg-orange-200 rounded-lg border-2 border-orange-300 transition-colors duration-200"><span class="font-bold text-orange-800">B.</span> <span class="text-gray-800">Menunggu sampai ada yang memberikan tempat.</span></button><button onclick="showFeedback(1, 'C')" class="w-full text-left p-4 bg-yellow-100 hover:bg-yellow-200 rounded-lg border-2 border-yellow-300 transition-colors duration-200"><span class="font-bold text-yellow-800">C.</span> <span class="text-gray-800">Bergeser sedikit memberi ruang.</span></button><button onclick="showFeedback(1, 'D')" class="w-full text-left p-4 bg-green-100 hover:bg-green-200 rounded-lg border-2 border-green-300 transition-colors duration-200"><span class="font-bold text-green-800">D.</span> <span class="text-gray-800">Bangun dan memberikan tempat duduk.</span></button></div>
+            </div>
+            <!-- Question 2 -->
+            <div id="question-2" class="question-container hidden">
+                <div class="bg-white p-4 rounded-lg border-2 border-orange-200 mb-4"><h3 class="font-bold text-lg mb-3 text-gray-800">🌙 Skenario 2:</h3><p class="text-sm md:text-base text-gray-700 leading-relaxed">"Malam hari setelah seharian belajar, kamu merasa sangat lelah. Tapi kamu juga ingin shalat malam. Apa yang kamu lakukan berdasarkan hikmah Az-Zumar ayat 9?"</p></div>
+                <div class="space-y-3"><button onclick="showFeedback(2, 'A')" class="w-full text-left p-4 bg-red-100 hover:bg-red-200 rounded-lg border-2 border-red-300 transition-colors duration-200"><span class="font-bold text-red-800">A.</span> <span class="text-gray-800">Langsung tidur karena terlalu lelah.</span></button><button onclick="showFeedback(2, 'B')" class="w-full text-left p-4 bg-orange-100 hover:bg-orange-200 rounded-lg border-2 border-orange-300 transition-colors duration-200"><span class="font-bold text-orange-800">B.</span> <span class="text-gray-800">Memaksakan shalat malam meski sangat mengantuk.</span></button><button onclick="showFeedback(2, 'C')" class="w-full text-left p-4 bg-yellow-100 hover:bg-yellow-200 rounded-lg border-2 border-yellow-300 transition-colors duration-200"><span class="font-bold text-yellow-800">C.</span> <span class="text-gray-800">Tidur dulu sebentar, lalu bangun untuk shalat malam.</span></button><button onclick="showFeedback(2, 'D')" class="w-full text-left p-4 bg-green-100 hover:bg-green-200 rounded-lg border-2 border-green-300 transition-colors duration-200"><span class="font-bold text-green-800">D.</span> <span class="text-gray-800">Shalat sebentar dengan khusyuk, lalu istirahat yang cukup.</span></button></div>
+            </div>
+            <!-- Question 3 -->
+            <div id="question-3" class="question-container hidden">
+                <div class="bg-white p-4 rounded-lg border-2 border-orange-200 mb-4"><h3 class="font-bold text-lg mb-3 text-gray-800">📚 Skenario 3:</h3><p class="text-sm md:text-base text-gray-700 leading-relaxed">"Temanmu berkata: 'Ngapain sih belajar agama terus? Yang penting kan shalat 5 waktu aja.' Bagaimana kamu merespons berdasarkan Az-Zumar ayat 9?"</p></div>
+                <div class="space-y-3"><button onclick="showFeedback(3, 'A')" class="w-full text-left p-4 bg-red-100 hover:bg-red-200 rounded-lg border-2 border-red-300 transition-colors duration-200"><span class="font-bold text-red-800">A.</span> <span class="text-gray-800">Setuju dan berhenti belajar agama.</span></button><button onclick="showFeedback(3, 'B')" class="w-full text-left p-4 bg-orange-100 hover:bg-orange-200 rounded-lg border-2 border-orange-300 transition-colors duration-200"><span class="font-bold text-orange-800">B.</span> <span class="text-gray-800">Marah dan memarahi temanmu.</span></button><button onclick="showFeedback(3, 'C')" class="w-full text-left p-4 bg-yellow-100 hover:bg-yellow-200 rounded-lg border-2 border-yellow-300 transition-colors duration-200"><span class="font-bold text-yellow-800">C.</span> <span class="text-gray-800">Diam saja dan tidak merespons.</span></button><button onclick="showFeedback(3, 'D')" class="w-full text-left p-4 bg-green-100 hover:bg-green-200 rounded-lg border-2 border-green-300 transition-colors duration-200"><span class="font-bold text-green-800">D.</span> <span class="text-gray-800">Menjelaskan dengan baik tentang keutamaan menuntut ilmu agama.</span></button></div>
+            </div>
+            <!-- Question 4 -->
+            <div id="question-4" class="question-container hidden">
+                <div class="bg-white p-4 rounded-lg border-2 border-orange-200 mb-4"><h3 class="font-bold text-lg mb-3 text-gray-800">📚 Skenario 4:</h3><p class="text-sm md:text-base text-gray-700 leading-relaxed">"Kamu harus memilih antara menonton film favorit atau menghadiri kajian ilmu agama di masjid. Berdasarkan hadis tentang menuntut ilmu, apa yang kamu lakukan?"</p></div>
+                <div class="space-y-3"><button onclick="showFeedback(4, 'A')" class="w-full text-left p-4 bg-red-100 hover:bg-red-200 rounded-lg border-2 border-red-300 transition-colors duration-200"><span class="font-bold text-red-800">A.</span> <span class="text-gray-800">Memilih menonton film karena lebih menyenangkan.</span></button><button onclick="showFeedback(4, 'B')" class="w-full text-left p-4 bg-orange-100 hover:bg-orange-200 rounded-lg border-2 border-orange-300 transition-colors duration-200"><span class="font-bold text-orange-800">B.</span> <span class="text-gray-800">Pergi ke kajian tapi sambil main HP.</span></button><button onclick="showFeedback(4, 'C')" class="w-full text-left p-4 bg-yellow-100 hover:bg-yellow-200 rounded-lg border-2 border-yellow-300 transition-colors duration-200"><span class="font-bold text-yellow-800">C.</span> <span class="text-gray-800">Pergi ke kajian dengan niat menuntut ilmu.</span></button><button onclick="showFeedback(4, 'D')" class="w-full text-left p-4 bg-green-100 hover:bg-green-200 rounded-lg border-2 border-green-300 transition-colors duration-200"><span class="font-bold text-green-800">D.</span> <span class="text-gray-800">Pergi ke kajian, mencatat ilmu, dan mengamalkannya.</span></button></div>
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="feedback" class="mt-4 p-4 rounded-lg border-2 hidden">
+                <div id="feedback-content"></div>
+            </div>
+            <div class="mt-4 p-3 bg-blue-50 rounded-lg border-2 border-blue-200"><p class="text-sm text-blue-800 text-center">💡 <strong>Tip:</strong> Klik salah satu pilihan untuk melihat umpan balik sesuai ajaran ayat Al-Quran dan hadis. Coba semua pertanyaan!</p></div>
+        </div>
+
+        <div class="text-center mt-8 p-4 bg-white rounded-lg border-2 border-gray-300">
+            <p class="text-sm text-gray-600">💡 <strong>Catatan:</strong> Comic strip ini dibuat berdasarkan riwayat tentang sebab turunnya ayat-ayat Al-Quran dan konteks hadis shahih untuk memudahkan pemahaman tentang konteks dan hikmah ajaran Islam.</p>
+        </div>
+    </div>
+
+    <script>
+        function showComic(comicType) {
+            // Hide all comic contents
+            document.querySelectorAll('.comic-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected comic
+            document.getElementById(`comic-${comicType}`).classList.add('active');
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`tab-${comicType}`).classList.add('active');
+
+            // Manage interactive section visibility and its question buttons
+            const interactiveBlock = document.getElementById('interactive-section');
+            const questionButtons = {
+                q1: document.getElementById('btn-q1'),
+                q2: document.getElementById('btn-q2'),
+                q3: document.getElementById('btn-q3'),
+                q4: document.getElementById('btn-q4')
+            };
+
+            // Hide all question buttons first
+            Object.values(questionButtons).forEach(btn => btn.style.display = 'none');
+
+            // Show interactive block and relevant buttons based on the active tab
+            if (comicType === 'mujadilah') {
+                interactiveBlock.style.display = 'block';
+                questionButtons.q1.style.display = 'inline-block';
+                showQuestion(1); // Show the first relevant question by default
+            } else if (comicType === 'zumar') {
+                interactiveBlock.style.display = 'block';
+                questionButtons.q2.style.display = 'inline-block';
+                questionButtons.q3.style.display = 'inline-block';
+                showQuestion(2); // Show the first relevant question by default
+            } else if (comicType === 'hadith') {
+                interactiveBlock.style.display = 'block';
+                questionButtons.q4.style.display = 'inline-block';
+                showQuestion(4); // Show the first relevant question by default
+            } else if (comicType === 'kesimpulan') {
+                interactiveBlock.style.display = 'none';
+            }
+            
+            // Hide feedback when switching comics
+            document.getElementById('feedback').classList.add('hidden');
+        }
+
+        function showQuestion(questionNum) {
+            // Hide all questions
+            document.querySelectorAll('.question-container').forEach(q => q.classList.add('hidden'));
+            
+            // Show selected question
+            document.getElementById(`question-${questionNum}`).classList.remove('hidden');
+            
+            // Update button styles
+            document.querySelectorAll('[id^="btn-q"]').forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white');
+                btn.classList.add('bg-gray-300', 'text-gray-700');
+            });
+            const activeBtn = document.getElementById(`btn-q${questionNum}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-300', 'text-gray-700');
+                activeBtn.classList.add('bg-orange-500', 'text-white');
+            }
+            
+            // Hide feedback when switching questions
+            document.getElementById('feedback').classList.add('hidden');
+        }
+
+        function showFeedback(questionNum, choice) {
+            const feedbackDiv = document.getElementById('feedback');
+            const feedbackContent = document.getElementById('feedback-content');
+            
+            let content = '';
+            let bgColor = '';
+            let borderColor = '';
+            
+            const activeComic = document.querySelector('.comic-content.active').id;
+            
+            // Feedback logic for Al-Mujadilah
+            if (activeComic === 'comic-mujadilah' && questionNum === 1) {
+                switch(choice) {
+                    case 'A': content = `<div class="text-center"><div class="text-4xl mb-2">😔</div><h4 class="font-bold text-lg text-red-800 mb-2">Kurang Tepat</h4><p class="text-sm text-gray-700 mb-3">Pura-pura tidak melihat bertentangan dengan ajaran Islam tentang kepedulian sosial. Allah menyukai hamba yang peduli dan membantu sesama.</p><div class="bg-red-50 p-3 rounded-lg border border-red-200"><p class="text-xs text-red-700"><strong>Pesan Ayat:</strong> "Berlapang-lapanglah dalam majlis" - ini mengajarkan kita untuk aktif memberikan kelapangan, bukan mengabaikan.</p></div></div>`; bgColor = 'bg-red-50'; borderColor = 'border-red-300'; break;
+                    case 'B': content = `<div class="text-center"><div class="text-4xl mb-2">😐</div><h4 class="font-bold text-lg text-orange-800 mb-2">Kurang Inisiatif</h4><p class="text-sm text-gray-700 mb-3">Menunggu orang lain bertindak menunjukkan kurangnya inisiatif dalam berbuat baik. Islam mengajarkan kita untuk proaktif dalam kebaikan.</p><div class="bg-orange-50 p-3 rounded-lg border border-orange-200"><p class="text-xs text-orange-700"><strong>Pesan Ayat:</strong> Ayat ini memerintahkan kita untuk langsung "berlapang-lapang", bukan menunggu orang lain.</p></div></div>`; bgColor = 'bg-orange-50'; borderColor = 'border-orange-300'; break;
+                    case 'C': content = `<div class="text-center"><div class="text-4xl mb-2">👍</div><h4 class="font-bold text-lg text-yellow-800 mb-2">Baik, Tapi Bisa Lebih Baik</h4><p class="text-sm text-gray-700 mb-3">Bergeser memberi ruang sudah menunjukkan kepedulian dan mengikuti perintah ayat. Ini adalah tindakan yang baik dan akan mendapat balasan kelapangan dari Allah.</p><div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200"><p class="text-xs text-yellow-700"><strong>Pesan Ayat:</strong> "Maka lapangkanlah niscaya Allah akan memberi kelapangan untukmu" - Allah akan membalas kebaikan kita.</p></div></div>`; bgColor = 'bg-yellow-50'; borderColor = 'border-yellow-300'; break;
+                    case 'D': content = `<div class="text-center"><div class="text-4xl mb-2">⭐</div><h4 class="font-bold text-lg text-green-800 mb-2">Pilihan Terbaik!</h4><p class="text-sm text-gray-700 mb-3">Memberikan tempat duduk kepada guru/orang tua menunjukkan akhlak mulia dan penghormatan kepada ilmu. Ini sesuai dengan pesan ayat tentang memuliakan orang berilmu.</p><div class="bg-green-50 p-3 rounded-lg border border-green-200"><p class="text-xs text-green-700"><strong>Pesan Ayat:</strong> "Allah akan meninggikan orang-orang yang beriman dan berilmu beberapa derajat" - dengan menghormati ilmu, kita juga diangkat derajatnya.</p></div></div>`; bgColor = 'bg-green-50'; borderColor = 'border-green-300'; break;
+                }
+            } 
+            // Feedback logic for Az-Zumar
+            else if (activeComic === 'comic-zumar') {
+                if (questionNum === 2) {
+                    switch(choice) {
+                        case 'A': content = `<div class="text-center"><div class="text-4xl mb-2">😔</div><h4 class="font-bold text-lg text-red-800 mb-2">Kurang Optimal</h4><p class="text-sm text-gray-700 mb-3">Langsung tidur tanpa usaha beribadah menunjukkan kurangnya semangat dalam mencari ridha Allah. Az-Zumar ayat 9 memuji orang yang beribadah di malam hari.</p><div class="bg-red-50 p-3 rounded-lg border border-red-200"><p class="text-xs text-red-700"><strong>Pesan Ayat:</strong> Orang yang beribadah di malam hari memiliki derajat yang lebih tinggi di sisi Allah.</p></div></div>`; bgColor = 'bg-red-50'; borderColor = 'border-red-300'; break;
+                        case 'B': content = `<div class="text-center"><div class="text-4xl mb-2">😐</div><h4 class="font-bold text-lg text-orange-800 mb-2">Terlalu Memaksakan</h4><p class="text-sm text-gray-700 mb-3">Memaksakan ibadah saat sangat lelah bisa mengurangi kualitas ibadah. Islam mengajarkan keseimbangan dan tidak memberatkan diri.</p><div class="bg-orange-50 p-3 rounded-lg border border-orange-200"><p class="text-xs text-orange-700"><strong>Pesan Ayat:</strong> Ibadah yang berkualitas lebih baik daripada ibadah yang dipaksakan tanpa khusyuk.</p></div></div>`; bgColor = 'bg-orange-50'; borderColor = 'border-orange-300'; break;
+                        case 'C': content = `<div class="text-center"><div class="text-4xl mb-2">👍</div><h4 class="font-bold text-lg text-yellow-800 mb-2">Strategi Baik</h4><p class="text-sm text-gray-700 mb-3">Tidur sebentar lalu bangun untuk shalat malam menunjukkan perencanaan yang baik. Ini cara untuk tetap bisa beribadah dengan kondisi yang lebih segar.</p><div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200"><p class="text-xs text-yellow-700"><strong>Pesan Ayat:</strong> Orang yang beribadah di waktu malam dengan sujud dan berdiri akan mendapat derajat yang tinggi.</p></div></div>`; bgColor = 'bg-yellow-50'; borderColor = 'border-yellow-300'; break;
+                        case 'D': content = `<div class="text-center"><div class="text-4xl mb-2">🌟</div><h4 class="font-bold text-lg text-green-800 mb-2">Keseimbangan Sempurna!</h4><p class="text-sm text-gray-700 mb-3">Shalat dengan khusyuk meski sebentar, lalu istirahat yang cukup menunjukkan pemahaman yang baik tentang keseimbangan hidup. Kualitas lebih penting daripada kuantitas.</p><div class="bg-green-50 p-3 rounded-lg border border-green-200"><p class="text-xs text-green-700"><strong>Pesan Ayat:</strong> Islam mengajarkan keseimbangan antara ibadah dan kebutuhan jasmani. Keduanya penting untuk kehidupan yang berkah.</p></div></div>`; bgColor = 'bg-green-50'; borderColor = 'border-green-300'; break;
+                    }
+                } else if (questionNum === 3) {
+                     switch(choice) {
+                        case 'A': content = `<div class="text-center"><div class="text-4xl mb-2">😔</div><h4 class="font-bold text-lg text-red-800 mb-2">Sangat Tidak Tepat</h4><p class="text-sm text-gray-700 mb-3">Setuju dan berhenti belajar agama bertentangan dengan perintah Allah untuk menuntut ilmu. Az-Zumar ayat 9 jelas membedakan orang yang berilmu dan yang tidak.</p><div class="bg-red-50 p-3 rounded-lg border border-red-200"><p class="text-xs text-red-700"><strong>Pesan Ayat:</strong> "Adakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui?" - Jelas tidak sama!</p></div></div>`; bgColor = 'bg-red-50'; borderColor = 'border-red-300'; break;
+                        case 'B': content = `<div class="text-center"><div class="text-4xl mb-2">😐</div><h4 class="font-bold text-lg text-orange-800 mb-2">Cara Kurang Bijak</h4><p class="text-sm text-gray-700 mb-3">Marah dan memarahi tidak akan mengubah pemikiran orang. Islam mengajarkan untuk menyampaikan kebenaran dengan hikmah dan cara yang baik.</p><div class="bg-orange-50 p-3 rounded-lg border border-orange-200"><p class="text-xs text-orange-700"><strong>Pesan Ayat:</strong> Orang yang berakal (ulul albab) menyampaikan kebenaran dengan cara yang bijaksana.</p></div></div>`; bgColor = 'bg-orange-50'; borderColor = 'border-orange-300'; break;
+                        case 'C': content = `<div class="text-center"><div class="text-4xl mb-2">😐</div><h4 class="font-bold text-lg text-yellow-800 mb-2">Kurang Proaktif</h4><p class="text-sm text-gray-700 mb-3">Diam saja berarti melewatkan kesempatan untuk berbagi ilmu dan kebaikan. Sebagai orang yang berilmu, kita punya tanggung jawab untuk menyebarkan kebenaran.</p><div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200"><p class="text-xs text-yellow-700"><strong>Pesan Ayat:</strong> Orang yang berilmu memiliki tanggung jawab untuk menyebarkan ilmu dengan cara yang baik.</p></div></div>`; bgColor = 'bg-yellow-50'; borderColor = 'border-yellow-300'; break;
+                        case 'D': content = `<div class="text-center"><div class="text-4xl mb-2">🏆</div><h4 class="font-bold text-lg text-green-800 mb-2">Respons Terbaik!</h4><p class="text-sm text-gray-700 mb-3">Menjelaskan dengan baik tentang keutamaan ilmu agama menunjukkan sikap yang bijaksana. Ini sesuai dengan perintah untuk menyebarkan ilmu dengan hikmah.</p><div class="bg-green-50 p-3 rounded-lg border border-green-200"><p class="text-xs text-green-700"><strong>Pesan Ayat:</strong> "Sesungguhnya orang yang berakallah yang dapat menerima pelajaran" - dengan menjelaskan dengan baik, kamu membantu orang lain memahami kebenaran.</p></div></div>`; bgColor = 'bg-green-50'; borderColor = 'border-green-300'; break;
+                    }
+                }
+            }
+            // Feedback logic for Hadith
+            else if (activeComic === 'comic-hadith' && questionNum === 4) {
+                switch(choice) {
+                    case 'A': content = `<div class="text-center"><div class="text-4xl mb-2">😔</div><h4 class="font-bold text-lg text-red-800 mb-2">Melewatkan Kesempatan Emas!</h4><p class="text-sm text-gray-700 mb-3">Memilih hiburan duniawi daripada menuntut ilmu berarti melewatkan kesempatan untuk mendapat kemudahan jalan menuju surga yang dijanjikan dalam hadis.</p><div class="bg-red-50 p-3 rounded-lg border border-red-200"><p class="text-xs text-red-700"><strong>Pesan Hadis:</strong> "Barangsiapa yang menempuh jalan untuk mencari ilmu, maka Allah akan mudahkan baginya jalan menuju surga" - kesempatan ini terlewat!</p></div></div>`; bgColor = 'bg-red-50'; borderColor = 'border-red-300'; break;
+                    case 'B': content = `<div class="text-center"><div class="text-4xl mb-2">😐</div><h4 class="font-bold text-lg text-orange-800 mb-2">Setengah Hati</h4><p class="text-sm text-gray-700 mb-3">Hadir secara fisik tapi tidak fokus menuntut ilmu tidak akan mendapat manfaat maksimal. Niat dan kesungguhan sangat penting dalam menuntut ilmu.</p><div class="bg-orange-50 p-3 rounded-lg border border-orange-200"><p class="text-xs text-orange-700"><strong>Pesan Hadis:</strong> Menuntut ilmu membutuhkan kesungguhan dan fokus penuh untuk mendapat berkah dan kemudahan dari Allah.</p></div></div>`; bgColor = 'bg-orange-50'; borderColor = 'border-orange-300'; break;
+                    case 'C': content = `<div class="text-center"><div class="text-4xl mb-2">👍</div><h4 class="font-bold text-lg text-yellow-800 mb-2">Pilihan yang Baik</h4><p class="text-sm text-gray-700 mb-3">Memilih kajian dengan niat menuntut ilmu sudah menunjukkan prioritas yang benar. Ini adalah langkah menuju jalan yang dimudahkan Allah.</p><div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200"><p class="text-xs text-yellow-700"><strong>Pesan Hadis:</strong> Dengan niat yang benar dalam menuntut ilmu, kamu sudah menempuh jalan yang akan dimudahkan Allah menuju surga.</p></div></div>`; bgColor = 'bg-yellow-50'; borderColor = 'border-yellow-300'; break;
+                    case 'D': content = `<div class="text-center"><div class="text-4xl mb-2">🌟</div><h4 class="font-bold text-lg text-green-800 mb-2">Penuntut Ilmu Sejati!</h4><p class="text-sm text-gray-700 mb-3">Tidak hanya hadir, tapi juga mencatat dan mengamalkan ilmu menunjukkan kesungguhan dalam menuntut ilmu. Ini adalah cara terbaik untuk mendapat berkah hadis ini.</p><div class="bg-green-50 p-3 rounded-lg border border-green-200"><p class="text-xs text-green-700"><strong>Pesan Hadis:</strong> Dengan kesungguhan seperti ini, Allah akan benar-benar memudahkan jalan menuju surga bagimu.</p></div></div>`; bgColor = 'bg-green-50'; borderColor = 'border-green-300'; break;
+                }
+            }
+            
+            feedbackContent.innerHTML = content;
+            feedbackDiv.className = `mt-4 p-4 rounded-lg border-2 ${bgColor} ${borderColor}`;
+            feedbackDiv.classList.remove('hidden');
+            
+            feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Initial setup on window load
+        window.onload = () => {
+            // The initial active tab is 'mujadilah', so set up the interactive section for it.
+            showComic('mujadilah'); 
+        };
+    </script>
+</body>
+</html>
